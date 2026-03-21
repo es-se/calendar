@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>モバイルカレンダー＆天気・花粉</title>
+  <title>モバイルカレンダー＆天気</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-shell">
-    <header class="app-header card">
+    <header class="app-header">
       <div>
         <p class="eyebrow">Mobile First Calendar</p>
         <h1>祝日対応カレンダー</h1>
@@ -30,11 +30,6 @@
       <div class="control-group">
         <label for="regionSelect">地域</label>
         <select id="regionSelect"></select>
-      </div>
-      <div class="calendar-nav">
-        <button id="prevMonthButton" type="button" aria-label="前の月">‹</button>
-        <h2 id="monthLabel">----年--月</h2>
-        <button id="nextMonthButton" type="button" aria-label="次の月">›</button>
       </div>
     </section>
 
@@ -60,10 +55,16 @@
         <button id="reloadPollenButton" class="ghost-button" type="button">再取得</button>
       </div>
       <p id="pollenStatus" class="status-text">読み込み待機中です。</p>
-      <div id="pollenNow" class="weather-now"></div>
-      <div id="pollenTimeline" class="weather-timeline"></div>
+      <div id="pollenNow" class="pollen-now"></div>
+      <div id="pollenTimeline" class="pollen-timeline"></div>
       <p class="note-text">※ 予測ではなく、ポールンロボの観測・解析データを表示します。</p>
     </section>
+
+    <div class="calendar-nav card">
+      <button id="prevMonthButton" type="button" aria-label="前の月">‹</button>
+      <h2 id="monthLabel">----年--月</h2>
+      <button id="nextMonthButton" type="button" aria-label="次の月">›</button>
+    </div>
 
     <section class="card calendar-card">
       <div class="week-header" id="weekHeader"></div>
@@ -77,7 +78,7 @@
           <h3>この月の一覧</h3>
         </div>
       </div>
-      <p id="holidayStatus" class="status-text subtle">祝日APIを読み込みます。</p>
+      <p id="holidayStatus" class="status-text">祝日を読み込み中です。</p>
       <ul id="holidayList" class="holiday-list"></ul>
     </section>
   </div>
